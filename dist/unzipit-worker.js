@@ -187,7 +187,7 @@
       // Use dynamic import so this works in both CJS and ESM contexts.
       // The import of a built-in resolves before any messages can arrive.
       const moduleId = 'node:worker_threads';
-      import(moduleId).then(({ parentPort }) => {
+      import(/* @vite-ignore */ moduleId).then(({ parentPort }) => {
           parentPort.on('message', (msg) => {
               handleMessage(msg, (m, t) => parentPort.postMessage(m, t));
           });

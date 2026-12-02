@@ -119,7 +119,7 @@ const workerHelper: WorkerHelper = (function(): WorkerHelper {
     return {
       async createWorker(url: string): Promise<AnyWorker> {
         const moduleId = 'node:worker_threads';
-        const { Worker } = await import(moduleId) as { Worker: new (url: string) => AnyWorker };
+        const { Worker } = await import(/* @vite-ignore */ moduleId) as { Worker: new (url: string) => AnyWorker };
         return new Worker(url);
       },
       addEventListener(worker: AnyWorker, fn: (e: WorkerResultEvent) => void): void {

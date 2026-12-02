@@ -387,7 +387,7 @@
           return {
               async createWorker(url) {
                   const moduleId = 'node:worker_threads';
-                  const { Worker } = await import(moduleId);
+                  const { Worker } = await import(/* @vite-ignore */ moduleId);
                   return new Worker(url);
               },
               addEventListener(worker, fn) {
