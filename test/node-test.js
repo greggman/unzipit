@@ -100,6 +100,15 @@ class FileReader {
 
 describe('unzipit', function() {
 
+  it('keeps Node worker imports analyzable by Vite in distributed bundles', async() => {
+    for (const name of ['unzipit', 'unzipit-worker']) {
+      for (const suffix of ['.js', '.module.js', '.min.js']) {
+        const code = await fsPromises.readFile(path.join(__dirname, '..', 'dist', `${name}${suffix}`), 'utf8');
+        assert.match(code, /import\(\s*(?:\/\*\s*@vite-ignore\s*\*\/\s*moduleId|['"]node:worker_threads['"])\s*\)/, `${name}${suffix}`);
+      }
+    }
+  });
+
   const longContent = `${new Array(200).fill('compress').join('')}\n`;
   const expectedStuff = {
     'stuff/': { isDir: true },
